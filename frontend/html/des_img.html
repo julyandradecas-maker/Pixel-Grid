@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://pixel-grid1-imagenes.s3.us-east-2.amazonaws.com; connect-src 'self' https://localhost:8000; form-action 'self'; base-uri 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/frontend/css/des_img.css?v=20261210">
+    <link rel="icon" type="image/png" href="/frontend/img/favicon.png">
+    <title>PixelGrid</title>
+</head>
+<body>
+    <header class="navegador">
+        <a class="marca" href="galeria_principal.html">
+            <img
+                class="logo__img"
+                src="/frontend/img/pixel_logo.png"
+                alt="Logo PixelGrid">
+            <span class="marca__nombre">Pixel<span class="marca__acento">Grid</span></span>
+        </a>
+
+        <nav>
+            <ul class="nav__list">
+                <li>
+                    <a class="nav__link nav__link--activo" href="galeria_principal.html">Inicio</a>
+                </li>
+                <li data-solo-admin hidden>
+                    <a class="nav__link" href="admin.html">Administración</a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="acciones">
+
+            <div class="buscador">
+                <svg class="buscador__icono" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+                </svg>
+                <input class="buscador__campo" type="search"
+                       placeholder="Buscar imágenes, autores..." aria-label="Buscar imágenes o autores">
+            </div>
+
+            <button class="subir" type="button">
+                <a class="subir__link" href="subir_img.html">
+                    <span class="subir__mas">+</span> Subir
+                </a>
+            </button>
+
+            <div class="avatar">
+                <a class="avatar_diseño" href="perfil.html"></a>
+            </div>
+        </div>
+    </header>
+    <main>
+        <p class="aviso" id="aviso-detalle" hidden></p>
+        <div class="img_des" id="detalle" hidden>
+            <div class="img_des-img">
+                <img id="imagen-principal" alt="">
+            </div>
+            <div class="img_des-des">
+                <div class="img_des-titulo">
+                    <span class="img_categoria" id="imagen-categoria"></span>
+                    <h1 id="imagen-titulo"></h1>
+                    <p id="imagen-descripcion"></p>
+                </div>
+
+                <div class="autor">
+                    <span class="autor__avatar" id="autor-avatar"></span>
+                    <div class="autor__texto">
+                        <p class="autor__nombre" id="autor-nombre"></p>
+                        <p class="autor__perfil">Usuario responsable</p>
+                    </div>
+                </div>
+
+                <div class="reacciones">
+                    <button class="reaccion" type="button" id="me-gusta" aria-pressed="false">
+                        <svg class="reaccion__icono" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                            <path d="M12 20s-7-4.6-7-9.3A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7 2.7C19 15.4 12 20 12 20z"></path>
+                        </svg>
+                        <span id="texto-me-gusta">Me gusta</span>
+                    </button>
+
+                    <button class="reaccion" type="button" id="guardar" aria-pressed="false">
+                        <svg class="reaccion__icono" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                            <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1z"></path>
+                        </svg>
+                        <span id="texto-guardar">Guardar</span>
+                    </button>
+
+                    <button class="reaccion" type="button" id="compartir">
+                        <svg class="reaccion__icono" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                             stroke-linejoin="round">
+                            <circle cx="18" cy="5" r="3"></circle>
+                            <circle cx="6" cy="12" r="3"></circle>
+                            <circle cx="18" cy="19" r="3"></circle>
+                            <line x1="8.6" y1="10.6" x2="15.4" y2="6.4"></line>
+                            <line x1="8.6" y1="13.4" x2="15.4" y2="17.6"></line>
+                        </svg>
+                        <span id="texto-compartir">Compartir</span>
+                    </button>
+                </div>
+
+                <dl class="ficha">
+                    <div class="ficha__dato">
+                        <dt>Publicado</dt>
+                        <dd id="ficha-fecha"></dd>
+                    </div>
+                    <div class="ficha__dato">
+                        <dt>Resolución</dt>
+                        <dd id="ficha-resolucion"></dd>
+                    </div>
+                    <div class="ficha__dato">
+                        <dt>Licencia</dt>
+                        <dd>Uso personal</dd>
+                    </div>
+                </dl>
+
+                <div class="propietario" id="propietario" hidden>
+                    <p class="propietario__texto">Tus acciones como propietario</p>
+
+                    <div class="propietario__acciones">
+                        <a class="accion" id="editar" href="subir_img.html">
+                            <svg class="accion__icono" viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                                <path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"></path>
+                            </svg>
+                            Editar
+                        </a>
+                        <button class="accion accion--borrar" type="button" id="eliminar">
+                            <svg class="accion__icono" viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                 stroke-linejoin="round">
+                                <polyline points="4 7 20 7"></polyline>
+                                <path d="M9 7V4h6v3"></path>
+                                <path d="M6 7l1 13h10l1-13"></path>
+                            </svg>
+                            Eliminar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="propietario" id="bloque-reportar" hidden>
+                    <p class="propietario__texto" id="texto-reportar">¿Algo no está bien con esta imagen?</p>
+                    <div class="propietario__acciones">
+                        <button class="accion accion--borrar" type="button" id="reportar">
+                            <svg class="accion__icono" viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                 stroke-linejoin="round">
+                                <path d="M5 21V4h11l-1.5 4L16 12H5"></path>
+                            </svg>
+                            Reportar
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <section class="similares" id="similares" hidden>
+            <header class="similares__cabecera">
+                <div class="similares__texto">
+                    <p class="similares__area">Sigue explorando</p>
+                    <h2>Imágenes similares</h2>
+                </div>
+
+                <a class="similares__ver" href="galeria_principal.html">
+                    Ver todas
+                    <svg class="similares__flecha" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <polyline points="9 5 16 12 9 19"></polyline>
+                    </svg>
+                </a>
+            </header>
+            <div class="similares__grid" id="similares-grid"></div>
+        </section>
+    </main>
+
+    <dialog class="dialogo" id="dialogo-reporte" aria-labelledby="titulo-reporte">
+        <form class="dialogo__form" id="form-reporte" method="dialog">
+            <h2 id="titulo-reporte">Reportar imagen</h2>
+            <p class="dialogo__texto">Un administrador revisará el reporte y decidirá si la imagen se elimina.</p>
+            <label class="campo">Motivo
+                <select name="motivo" required>
+                    <option value="">Elige un motivo</option>
+                    <option value="inapropiado">Contenido inapropiado</option>
+                    <option value="spam">Spam o publicidad</option>
+                    <option value="derechos">Infringe derechos de autor</option>
+                    <option value="violencia">Violencia u odio</option>
+                    <option value="otro">Otro motivo</option>
+                </select>
+            </label>
+            <label class="campo">Detalle (opcional)
+                <textarea name="detalle" rows="3" maxlength="500"></textarea>
+            </label>
+            <p class="dialogo__error" id="error-reporte" role="alert" hidden></p>
+            <div class="dialogo__botones">
+                <button class="boton_dialogo" type="button" id="cancelar-reporte">Cancelar</button>
+                <button class="boton_dialogo boton_dialogo--principal" type="submit">Enviar reporte</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="../js/vendor/jquery-4.0.0.min.js"></script>
+    <script src="../js/api.js?v=20261210"></script>
+    <script src="../js/sesion.js?v=20261210"></script>
+    <script src="../js/des_img.js?v=20261210"></script>
+
+</body>
+</html>

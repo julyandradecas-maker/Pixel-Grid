@@ -1,0 +1,9 @@
+fastapi[standard]
+sqlmodel
+python-multipart
+email-validator
+bcrypt
+boto3
+python-dotenv
+pillow
+cryptography

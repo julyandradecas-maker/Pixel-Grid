@@ -1,0 +1,265 @@
+*{
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    background-image:
+        linear-gradient(rgba(43, 33, 64, 0.72), rgba(43, 33, 64, 0.72)),
+        url("/frontend/img/galeria_unida.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #2b2140;
+    box-sizing: border-box;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+.marca{
+    font-weight: 700;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 35px;
+}
+
+.marca h2{
+    font-size: 24px;
+}
+
+.logo__img{
+    height: 48px;
+    width: auto;
+}
+
+.registrarse{
+    margin: auto;
+     width: calc(100% - 40px);
+    max-width: 575px;
+    box-sizing: border-box;
+    background-color: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 50px rgba(20, 12, 40, 0.65);
+}
+
+.registrarse h2{
+    text-align: center;
+    color: #6D4AEC;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.registrarse hr{
+    margin: 20px 0 28px;
+}
+
+
+fieldset{
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+.registrarse label{
+    display: block;
+    font-size: 14px;
+    color: #1C1917;
+}
+
+.registrarse input{
+    cursor: pointer;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    margin-top: 8px;
+    margin-bottom: 20px;
+    background-color: #f3f2f29c;
+}
+
+.registrarse input:hover{
+    box-shadow: 0 8px 24px rgba(109, 74, 236, 0.45);
+}
+
+.registrarse .datos__enviar{
+    background-color: #6D4AEC;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    text-align: center;
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+
+.registrarse .datos__enviar:hover{
+    box-shadow: 0 8px 24px rgba(109, 74, 236, 0.45);
+}
+
+@media (max-width: 1200px){
+    .registrarse{
+        padding: 36px;
+    }
+}
+
+@media (max-width: 1024px){
+    .marca{
+        padding: 28px;
+    }
+
+    .marca h2{
+        font-size: 21px;
+    }
+
+    .logo__img{
+        height: 42px;
+    }
+
+    .registrarse{
+        max-width: 520px;
+        padding: 34px;
+    }
+}
+
+@media (max-width: 800px){
+    .marca{
+        padding: 24px;
+    }
+
+    .registrarse{
+        max-width: 500px;
+        padding: 30px;
+    }
+
+    .registrarse h2{
+        font-size: 20px;
+    }
+
+    .registrarse hr{
+        margin: 16px 0 22px;
+    }
+}
+
+@media (max-width: 480px){
+    .marca{
+        padding: 22px;
+    }
+
+    .marca h2{
+        font-size: 19px;
+    }
+
+    .logo__img{
+        height: 36px;
+    }
+
+    .registrarse{
+        width: calc(100% - 32px);
+        padding: 24px 20px;
+        border-radius: 16px;
+    }
+
+    .registrarse h2{
+        font-size: 18px;
+    }
+
+    .registrarse label{
+        font-size: 13px;
+    }
+
+    .registrarse input{
+        font-size: 16px;
+        padding: 11px;
+        margin-bottom: 14px;
+    }
+
+    .registrarse .datos__enviar{
+        font-size: 15px;
+        padding: 14px;
+    }
+}
+
+@media (max-width: 360px){
+    .marca{
+        padding: 18px;
+    }
+
+    .marca h2{
+        font-size: 17px;
+    }
+
+    .logo__img{
+        height: 31px;
+    }
+
+    .registrarse{
+        width: calc(100% - 24px);
+        padding: 20px 16px;
+    }
+
+    .registrarse h2{
+        font-size: 16px;
+    }
+
+    .registrarse input{
+        padding: 10px;
+        margin-bottom: 12px;
+    }
+}
+
+@media (max-height: 500px) and (orientation: landscape){
+    .marca{
+        padding: 14px 20px;
+    }
+
+    .logo__img{
+        height: 32px;
+    }
+
+    .registrarse{
+        margin: 16px auto;
+        padding: 20px 24px;
+    }
+
+    .registrarse hr{
+        margin: 12px 0 16px;
+    }
+
+    .registrarse input{
+        margin-bottom: 12px;
+    }
+}
+
+.registro__aviso{
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #b52d2d;
+    background-color: #fdeeee;
+    border-radius: 10px;
+}
+
+.registro__login{
+    margin-top: 22px;
+    text-align: center;
+    font-size: 14px;
+    color: #57525e;
+}
+
+.registro__login a{
+    color: #6D4AEC;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.registrarse .datos__enviar:disabled{
+    opacity: 0.6;
+}

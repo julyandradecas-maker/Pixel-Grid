@@ -1,0 +1,8 @@
+.env
+backend/certs/
+*.pem
+backend.tgz
+backend/galeria.db
+backend/venv/
+__pycache__/
+.claude/

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://pixel-grid1-imagenes.s3.us-east-2.amazonaws.com; connect-src 'self' https://localhost:8000; form-action 'self'; base-uri 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/frontend/css/perfil.css?v=20261210">
+    <link rel="icon" type="image/png" href="/frontend/img/favicon.png">
+    <title>PixelGrid</title>
+</head>
+<body>
+    <header class="navegador">
+        <a class="marca" href="galeria_principal.html">
+            <img
+                class="logo__img"
+                src="/frontend/img/pixel_logo.png"
+                alt="Logo PixelGrid">
+            <span class="marca__nombre">Pixel<span class="marca__acento">Grid</span></span>
+        </a>
+
+        <nav>
+            <ul class="nav__list">
+                <li>
+                    <a class="nav__link" href="galeria_principal.html">Inicio</a>
+                </li>
+                <li data-solo-admin hidden>
+                    <a class="nav__link" href="admin.html">Administración</a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="acciones">
+
+            <div class="buscador">
+                <svg class="buscador__icono" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+                </svg>
+                <input class="buscador__campo" type="search"
+                       placeholder="Buscar imágenes, autores..." aria-label="Buscar imágenes o autores">
+            </div>
+
+            <button class="subir" type="button">
+                <a class="subir__link" href="subir_img.html">
+                    <span class="subir__mas">+</span> Subir
+                </a>
+            </button>
+
+            <div class="avatar">
+                <a class="avatar_diseño" href="perfil.html"></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="perfil">
+
+        <section class="perfil__cabecera">
+            <span class="perfil__avatar" id="perfil-avatar"></span>
+
+            <div class="perfil__datos">
+                <p class="perfil__area">Mi perfil</p>
+                <h1 id="perfil-nombre"></h1>
+                <p class="perfil__correo" id="perfil-correo"></p>
+                <div class="perfil__etiquetas">
+                    <span class="etiqueta" id="perfil-rol"></span>
+                    <span class="etiqueta etiqueta--estado" id="perfil-estado"></span>
+                </div>
+            </div>
+
+            <div class="perfil__acciones">
+                <a class="boton boton--principal" href="subir_img.html">
+                    <span class="boton__mas">+</span> Subir imagen
+                </a>
+                <button class="boton" type="button" id="cerrar-sesion">
+                    <svg class="boton__icono" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    Cerrar sesión
+                </button>
+            </div>
+        </section>
+
+        <section class="resumen">
+            <article class="resumen__dato">
+                <p class="resumen__nombre">Imágenes publicadas</p>
+                <p class="resumen__valor" id="dato-imagenes">-</p>
+            </article>
+            <article class="resumen__dato">
+                <p class="resumen__nombre">Categorías exploradas</p>
+                <p class="resumen__valor" id="dato-categorias">-</p>
+            </article>
+            <article class="resumen__dato">
+                <p class="resumen__nombre">Última publicación</p>
+                <p class="resumen__valor resumen__valor--texto" id="dato-ultima">-</p>
+            </article>
+            <article class="resumen__dato">
+                <p class="resumen__nombre">Miembro desde</p>
+                <p class="resumen__valor resumen__valor--texto" id="dato-miembro">-</p>
+            </article>
+        </section>
+
+        <section class="cambio-clave">
+            <h2>Cambiar contraseña</h2>
+            <form class="cambio-clave__form" id="formulario-clave">
+                <label for="clave-actual">Contraseña actual</label>
+                <input type="password" id="clave-actual" required autocomplete="current-password">
+                <label for="clave-nueva">Contraseña nueva</label>
+                <input type="password" id="clave-nueva" required minlength="8" autocomplete="new-password">
+                <p class="cambio-clave__mensaje" id="mensaje-clave" role="alert" hidden></p>
+                <button class="boton boton--principal" type="submit">Guardar contraseña</button>
+            </form>
+        </section>
+
+        <section class="publicaciones">
+            <header class="publicaciones__cabecera">
+                <p class="publicaciones__area">Tu colección</p>
+                <h2>Mis imágenes</h2>
+            </header>
+
+            <div class="publicaciones__grid" id="mis-imagenes"></div>
+            <p class="aviso" id="aviso-perfil" hidden></p>
+        </section>
+
+        <section class="publicaciones">
+            <header class="publicaciones__cabecera">
+                <p class="publicaciones__area">Tu selección</p>
+                <h2>Guardadas</h2>
+            </header>
+
+            <div class="publicaciones__grid" id="guardadas"></div>
+            <p class="aviso" id="aviso-guardadas" hidden>Todavía no has guardado imágenes.</p>
+        </section>
+
+    </main>
+
+    <script src="../js/vendor/jquery-4.0.0.min.js"></script>
+    <script src="../js/api.js?v=20261210"></script>
+    <script src="../js/sesion.js?v=20261210"></script>
+    <script src="../js/perfil.js?v=20261210"></script>
+
+</body>
+</html>

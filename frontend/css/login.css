@@ -1,0 +1,432 @@
+*{
+    margin: 0;
+}
+
+body{
+    background-image: url("/frontend/img/galeria_unida.png");
+    background-size: 55% auto;
+    background-position: left top;
+    background-repeat: no-repeat;
+    background-color: #2b2140;
+    box-sizing: border-box;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 55% 45%;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+        "marca        registro"
+        ".            registro"
+        "descripcion  registro";
+}
+
+.marca{
+    grid-area: marca;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 35px;
+}
+
+.marca h2{
+    font-size: 24px;
+}
+
+.logo__img{
+    height: 48px;
+    width: auto;
+}
+
+.descripcion{
+    grid-area: descripcion;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    color: white;
+    padding: 35px;
+}
+
+.descripcion h2{
+    font-size: 30px;
+    line-height: 1.25;
+}
+
+.descripcion p{
+    font-size: 15px;
+    color: #dbd7d89c;
+    margin-top: 15px;
+}
+
+.registro{
+    font-family: sans-serif;
+    display: grid;
+    align-content: center;
+    grid-area: registro;
+    background-color: white;
+    box-sizing: border-box;
+    padding: 60px;
+}
+
+.logueo{
+    height: 70vh;
+    margin: 50px 30px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logueo__bienvenida{
+    font-weight: bold;
+    color: #6D4AEC;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.logueo h3{
+    font-size: 40px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: #1C1917;
+    margin: 12px 0 8px;
+}
+
+.logueo__des{
+    font-size: 15px;
+    color: #6B6560;
+}
+
+.datos{
+    margin-top: 30px;
+}
+
+fieldset{
+    border: none;
+    margin-left: 0;
+}
+
+input {
+    cursor: pointer;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    margin-top: 8px;
+    margin-bottom: 20px;
+    background-color: #f3f2f29c;
+ }
+
+
+
+input:hover{
+    box-shadow: 0 8px 24px rgba(109, 74, 236, 0.45);
+}
+
+.datos__checkbox{
+    width: auto;
+}
+
+.datos__enviar{
+    background-color: #6D4AEC;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    text-align: left;
+}
+
+.datos__enviar:hover{
+    box-shadow: 0 8px 24px rgba(109, 74, 236, 0.45);
+}
+
+.datos__registro{
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.datos__mensaje{
+    margin-top: 25px;
+    text-align: center;
+    font-size: 12px;
+    color: #453c3d9c;
+}
+
+span{
+    font-weight: 700;
+    color: #6D4AEC;
+}
+
+a{
+    text-decoration: none;
+}
+
+
+
+@media (max-width: 1200px){
+    .descripcion h2{
+        font-size: 26px;
+    }
+
+    .registro{
+        padding: 50px 40px;
+    }
+
+    .logueo h3{
+        font-size: 34px;
+    }
+}
+
+
+@media (max-width: 1024px){
+    body{
+        grid-template-columns: 50% 50%;
+        background-size: 50% auto;
+    }
+
+    .marca,
+    .descripcion{
+        padding: 28px;
+    }
+
+    .marca h2{
+        font-size: 21px;
+    }
+
+    .descripcion h2{
+        font-size: 23px;
+    }
+
+    .logo__img{
+        height: 42px;
+        width: auto;
+    }
+
+    .registro{
+        padding: 40px 32px;
+    }
+
+    .logueo{
+        height: auto;
+        margin: 30px 15px;
+        padding: 10px;
+    }
+
+    .logueo h3{
+        font-size: 30px;
+    }
+
+    .datos{
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 800px){
+    body{
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr auto auto;
+        grid-template-areas:
+            "marca"
+            "."
+            "descripcion"
+            "registro";
+        background-size: cover;
+        background-position: center top;
+    }
+
+    .registro{
+        min-height: 45vh;
+        padding: 40px 28px;
+    }
+
+    .logueo{
+        height: auto;
+        margin: 0 auto;
+        padding: 0;
+        width: 100%;
+        max-width: 460px;
+    }
+
+    .logueo h3{
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 480px){
+    .marca,
+    .descripcion{
+        padding: 22px;
+    }
+
+    .marca h2{
+        font-size: 19px;
+    }
+
+    .descripcion h2{
+        font-size: 21px;
+    }
+
+    .descripcion p{
+        font-size: 11px;
+        margin-top: 10px;
+    }
+
+    .logo__img{
+        height: 36px;
+        width: auto;
+    }
+
+    .registro{
+        min-height: 42vh;
+        padding: 32px 22px;
+    }
+
+    .logueo h3{
+        font-size: 26px;
+    }
+
+    .logueo__bienvenida{
+        font-size: 11px;
+    }
+
+    .logueo__des{
+        font-size: 13px;
+    }
+
+    .datos{
+        margin-top: 18px;
+    }
+
+    input{
+        font-size: 16px;
+        padding: 11px;
+        margin-bottom: 14px;
+    }
+
+    .datos__enviar{
+        font-size: 15px;
+    }
+
+    .datos__registro{
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+
+    .datos__mensaje{
+        font-size: 11px;
+        margin-top: 18px;
+    }
+}
+
+@media (max-width: 360px){
+    .marca,
+    .descripcion{
+        padding: 18px;
+    }
+
+    .marca h2{
+        font-size: 17px;
+    }
+
+    .descripcion h2{
+        font-size: 18px;
+    }
+
+    .logo__img{
+        height: 31px;
+        width: auto;
+    }
+
+    .registro{
+        padding: 28px 18px;
+    }
+
+    .logueo h3{
+        font-size: 22px;
+    }
+
+    .logueo__des{
+        font-size: 12px;
+    }
+
+    input{
+        padding: 10px;
+        margin-bottom: 12px;
+    }
+
+    .datos__registro{
+        font-size: 12px;
+    }
+}
+
+@media (max-height: 500px) and (orientation: landscape){
+    body{
+        grid-template-columns: 45% 55%;
+        grid-template-rows: auto 1fr auto;
+        grid-template-areas:
+            "marca        registro"
+            ".            registro"
+            "descripcion  registro";
+        background-size: 45% auto;
+        background-position: left top;
+    }
+
+    .marca,
+    .descripcion{
+        padding: 16px;
+    }
+
+    .descripcion h2{
+        font-size: 17px;
+    }
+
+    .registro{
+        min-height: auto;
+        padding: 20px 24px;
+    }
+
+    .logueo{
+        height: auto;
+        margin: 0;
+        padding: 0;
+    }
+
+    .logueo h3{
+        font-size: 22px;
+    }
+
+    .datos{
+        margin-top: 12px;
+    }
+
+    input{
+        padding: 8px;
+        margin-bottom: 10px;
+    }
+
+    .datos__registro,
+    .datos__mensaje{
+        margin: 10px 0;
+    }
+}
+
+.datos__aviso{
+    margin-bottom: 16px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #1f6b45;
+    background-color: #e6f4ec;
+    border-radius: 10px;
+}
+
+.datos__aviso--error{
+    color: #b52d2d;
+    background-color: #fdeeee;
+}
+
+.datos__enviar:disabled{
+    opacity: 0.6;
+}

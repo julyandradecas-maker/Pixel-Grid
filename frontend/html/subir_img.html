@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://pixel-grid1-imagenes.s3.us-east-2.amazonaws.com; connect-src 'self' https://localhost:8000; form-action 'self'; base-uri 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/frontend/css/subir_img.css?v=20261210">
+    <link rel="icon" type="image/png" href="/frontend/img/favicon.png">
+    <title>PixelGrid</title>
+</head>
+<body>
+    <header class="navegador">
+        <a class="marca" href="galeria_principal.html">
+            <img
+                class="logo__img"
+                src="/frontend/img/pixel_logo.png"
+                alt="Logo PixelGrid">
+            <span class="marca__nombre">Pixel<span class="marca__acento">Grid</span></span>
+        </a>
+
+        <nav>
+            <ul class="nav__list">
+                <li>
+                    <a class="nav__link nav__link--activo" href="galeria_principal.html">Inicio</a>
+                </li>
+                <li data-solo-admin hidden>
+                    <a class="nav__link" href="admin.html">Administración</a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="acciones">
+
+            <div class="buscador">
+                <svg class="buscador__icono" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+                </svg>
+                <input class="buscador__campo" type="search"
+                       placeholder="Buscar imágenes, autores..." aria-label="Buscar imágenes o autores">
+            </div>
+
+            <button class="subir" type="button">
+                <span class="subir__mas">+</span> Subir
+            </button>
+
+            <div class="avatar">
+                <a class="avatar_diseño" href="perfil.html"></a>
+            </div>
+        </div>
+    </header>
+
+    <div class="titulo">
+        <p>Nueva Publicación</p>
+        <h1>Comparte tu Mirada</h1>
+        <h3>Sube una imagen y forma parte de nuestra comunidad visual</h3>
+    </div>
+    <main class="nueva_img">
+
+        <section class="subir_archivo">
+            <label class="nueva_img--borde" for="archivo">
+                <span class="zona__icono">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                </span>
+                <input class="zona__input"
+                       type="file"
+                       id="archivo"
+                       name="archivo"
+                       form="formulario-imagen"
+                       accept="image/png, image/jpeg, image/webp">
+                <p class="zona__titulo">Arrastra tu imagen aquí</p>
+                <p class="zona__enlace">o haz clic para explorar tus archivos</p>
+                <p class="zona__formatos">JPG, PNG o WEBP | Máximo 15 MB</p>
+            </label>
+
+            <p class="proteccion">
+                <strong>Tu contenido está protegido.</strong>
+                <span>Conservas todos los derechos sobre tus imágenes.</span>
+            </p>
+        </section>
+
+        <section class="detalles_archivo">
+            <div class="detalles__encabezado">
+                <span class="detalles__paso">02</span>
+                <div class="detalles__texto">
+                    <h2>Detalles de la imagen</h2>
+                    <p>Cuéntanos un poco sobre tu fotografía.</p>
+                </div>
+            </div>
+
+            <form class="nueva-img-descripcion"
+                  id="formulario-imagen"
+                  method="post"
+                  enctype="multipart/form-data"
+                  novalidate>
+
+                <div class="form_input">
+                    <label for="titulo">Título de la imagen</label>
+                    <input type="text" id="titulo" name="titulo"
+                           placeholder="Ej: Montañas fabulosas"
+                           required maxlength="120">
+                </div>
+                <div class="form_input">
+                    <label for="tipo">Categoría</label>
+                    <select name="categoria_id" id="tipo" required>
+                        <option value="" selected>Cargando categorías...</option>
+                    </select>
+                </div>
+
+
+                <div class="form_input">
+                    <div class="form_input__fila">
+                        <label for="mensaje">Descripción</label>
+                        <span class="form_input__opcional">Opcional</span>
+                    </div>
+                    <textarea id="mensaje" name="descripcion" maxlength="500"
+                              placeholder="Describe la historia detrás de esta imagen..."></textarea>
+                    <span class="form_input__contador">0 / 500 caracteres</span>
+                </div>
+
+                <div class="form_check">
+                    <input class="form_check__caja" type="checkbox"
+                           id="guardar" name="permite_guardar" checked>
+                    <label for="guardar">Permitir que otros usuarios guarden esta imagen</label>
+                </div>
+
+                <p class="form_mensaje" id="mensaje-formulario" role="alert" hidden></p>
+
+                <button class="registrar" type="submit">
+                    Registrar imagen
+                </button>
+
+            </form>
+        </section>
+
+    </main>
+
+    <script src="../js/vendor/jquery-4.0.0.min.js"></script>
+    <script src="../js/api.js?v=20261210"></script>
+    <script src="../js/sesion.js?v=20261210"></script>
+    <script src="../js/subir_img.js?v=20261210"></script>
+
+</body>
+</html>

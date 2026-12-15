@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://pixel-grid1-imagenes.s3.us-east-2.amazonaws.com; connect-src 'self' https://localhost:8000; form-action 'self'; base-uri 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/frontend/css/registro.css?v=20261210">
+    <link rel="icon" type="image/png" href="/frontend/img/favicon.png">
+    <title>PixelGrid</title>
+</head>
+<body>
+    <header class="marca">
+        <img
+            class="logo__img"
+            src="/frontend/img/pixel_logo.png"
+            alt="Logo PixelGrid">
+        <h2>PixelGrid</h2>
+    </header>
+
+    <div class="registrarse">
+        <h2>REGISTRO</h2>
+        <hr>
+        <form id="formulario-registro">
+            <fieldset>
+                <div>
+                    <label for="nombre">Nombre</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Nombre"
+                           required maxlength="40" autocomplete="given-name">
+                    <label for="apellido">Apellido</label>
+                    <input type="text" id="apellido" name="apellido" placeholder="Apellido"
+                           required maxlength="39" autocomplete="family-name">
+                    <label for="correo">Correo electrónico</label>
+                    <input type="email" id="correo" name="correo" placeholder="tucorreo@ejemplo.com"
+                           required autocomplete="email">
+                    <label for="contraseña">Contraseña</label>
+                    <input type="password" id="contraseña" name="contrasena" placeholder="Mínimo 8 caracteres"
+                           required minlength="8" autocomplete="new-password">
+                </div>
+                <p class="registro__aviso" id="mensaje-registro" role="alert" hidden></p>
+                <input class="datos__enviar" type="submit" value="Crear cuenta">
+            </fieldset>
+        </form>
+        <p class="registro__login">¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
+    </div>
+    <script src="../js/vendor/jquery-4.0.0.min.js"></script>
+    <script src="../js/api.js?v=20261210"></script>
+    <script src="../js/sesion.js?v=20261210"></script>
+    <script src="../js/registro.js?v=20261210"></script>
+
+</body>
+</html>
