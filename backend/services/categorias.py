@@ -36,7 +36,7 @@ def actualizar(session: Session, categoria_id: int, datos: CategoriaActualizar) 
     cambios = datos.model_dump(exclude_unset=True)
 
     if cambios.get("nombre") is None:
-        cambios.pop("nombre", None)  # el nombre es obligatorio: no se puede vaciar
+        cambios.pop("nombre", None) 
     else:
         _comprobar_nombre_libre(session, cambios["nombre"], excepto_id=categoria.id)
     if "descripcion" in cambios:
@@ -76,7 +76,6 @@ CATEGORIAS_INICIALES = [
 
 
 def crear_iniciales(session: Session) -> None:
-    # Solo actúa con la tabla vacía: si ya hay categorías, no toca nada.
     if session.exec(select(Categoria)).first() is not None:
         return
     for nombre, descripcion in CATEGORIAS_INICIALES:
