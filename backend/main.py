@@ -41,7 +41,6 @@ app.add_middleware(
 
 @app.middleware("http")
 async def proteger(request: Request, call_next):
-    # CloudFront agrega la IP real al final de X-Forwarded-For y el puerto 8000 solo acepta a CloudFront.
     reenviada = request.headers.get("x-forwarded-for", "").split(",")[-1].strip()
     IP_ACTUAL.set(reenviada or (request.client.host if request.client else None))
     origen = request.headers.get("origin")
@@ -51,7 +50,6 @@ async def proteger(request: Request, call_next):
     respuesta = await call_next(request)
     if not request.url.path.startswith(("/docs", "/redoc")):
         respuesta.headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'"
-    # En localhost no: el navegador forzaría HTTPS durante un año en todos tus proyectos locales.
     if request.url.scheme == "https" and request.url.hostname not in ("localhost", "127.0.0.1", "::1"):
         respuesta.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
     return respuesta
