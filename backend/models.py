@@ -95,7 +95,6 @@ class Nivel(str, Enum):
 
 
 class Evento(SQLModel, table=True):
-    # Sin claves foráneas: el registro debe sobrevivir aunque se borre el usuario.
     __tablename__ = "auditoria"  # pyright: ignore[reportAssignmentType]
     id: int | None = Field(default=None, primary_key=True)
     fecha: datetime = Field(default_factory=ahora, index=True)
